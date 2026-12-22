@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BACKGROUND (animated gradient) */
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #4f46e5, #7c3aed, #06b6d4, #22c55e);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CONTAINER (glass + glow) */
+.container {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow:
+    0 0 30px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(124, 58, 237, 0.3);
+
+  color: white;
+  animation: fadeUp 0.6s ease;
+  position: relative;
+}
+
+/* subtle glow border */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  background: linear-gradient(45deg, #7c3aed, #06b6d4, #22c55e);
+  z-index: -1;
+  filter: blur(12px);
+  opacity: 0.4;
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+}
+
+/* FORM */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* INPUTS */
+.textarea,
+.input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+
+  transition: all 0.3s ease;
+}
+
+/* placeholder */
+.textarea::placeholder,
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* focus glow */
+.textarea:focus,
+.input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 0 12px rgba(99, 102, 241, 0.8),
+    0 0 20px rgba(6, 182, 212, 0.6);
+}
+
+/* textarea size */
+.textarea {
+  height: 110px;
+  resize: none;
+}
+
+/* BUTTON (neon gradient) */
+.button {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+
+  background: linear-gradient(135deg, #22c55e, #06b6d4);
+  background-size: 200% 200%;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* hover glow */
+.button:hover {
+  transform: translateY(-3px) scale(1.02);
+  background-position: right center;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(34, 197, 94, 0.7);
+}
+
+/* click */
+.button:active {
+  transform: scale(0.95);
+}
+
+/* LOADING (animated shimmer) */
+.loading {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 500;
+
+  background: linear-gradient(90deg, #facc15, #ffffff, #facc15);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: shimmer 2s infinite linear;
+}
+
+/* ERROR */
+.error {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+
+  background: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+
+  text-align: center;
+  animation: shake 0.4s ease;
+}
+
+/* RESPONSE (success glow) */
+.response {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+
+  text-align: center;
+  line-height: 1.5;
+
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+  animation: fadeUp 0.4s ease;
+}
+
+/* ANIMATIONS */
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .container {
+    margin: 20px;
+    padding: 22px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
